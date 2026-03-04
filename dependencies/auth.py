@@ -36,7 +36,7 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> Dict[str, Any
     
     user_data = users[token_data.user_id]
     
-    # Verify email matches
+  
     if user_data["email"] != token_data.sub:
         raise credentials_exception
     

@@ -15,27 +15,26 @@ async def create_user(user: UserCreate):
     """Create a new user (public endpoint)"""
     users = load_users()
     
-    # Check if email already exists
+   
     for existing_user in users.values():
         if existing_user["email"] == user.email:
             raise HTTPException(status_code=400, detail="Email already exists")
     
-    # Validate text
+  
     text = user.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="Text cannot be empty")
     if len(text) > 200:
         raise HTTPException(status_code=400, detail="Text cannot exceed 200 characters")
     
-    # Get next user ID
+   
     user_id = get_next_user_id(users)
     
-    # Create user (for now, store plain password - in production, hash it)
-    # Note: In a real app, you'd hash the password here too
+  
     user_data = {
         "name": user.name,
         "email": user.email,
-        "hashed_password": "temp_placeholder",  # This should be hashed in production
+        "hashed_password": "temp_placeholder",  
         "text": text,
         "analyses": []
     }
@@ -141,7 +140,7 @@ async def delete_user(
     if userid not in users:
         raise HTTPException(status_code=404, detail="User not found")
     
-    # Check if user is deleting themselves
+   
     if current_user["user_id"] != userid:
         raise HTTPException(
             status_code=403, 

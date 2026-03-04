@@ -8,16 +8,16 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS middleware
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, specify your frontend domain
+    allow_origins=["*"],  
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Include routers
+
 app.include_router(auth_router)
 app.include_router(users_router)
 

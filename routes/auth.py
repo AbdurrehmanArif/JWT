@@ -15,7 +15,7 @@ async def register(user: UserCreate):
     """Register a new user"""
     users = load_users()
     
-    # Check if email already exists
+  
     for existing_user in users.values():
         if existing_user["email"] == user.email:
             raise HTTPException(
@@ -23,17 +23,17 @@ async def register(user: UserCreate):
                 detail="Email already registered"
             )
     
-    # Validate text
+ 
     text = user.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="Text cannot be empty")
     if len(text) > 200:
         raise HTTPException(status_code=400, detail="Text cannot exceed 200 characters")
     
-    # Get next user ID
+   
     user_id = get_next_user_id(users)
     
-    # Hash password and create user
+    
     hashed_password = get_password_hash(user.password)
     
     user_data = {
@@ -59,7 +59,7 @@ async def login(user_credentials: UserLogin):
     """Login and get access token"""
     users = load_users()
     
-    # Find user by email
+   
     user_id = None
     user_data = None
     
@@ -76,7 +76,7 @@ async def login(user_credentials: UserLogin):
             headers={"WWW-Authenticate": "Bearer"},
         )
     
-    # Verify password
+
     if not verify_password(user_credentials.password, user_data["hashed_password"]):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -84,7 +84,7 @@ async def login(user_credentials: UserLogin):
             headers={"WWW-Authenticate": "Bearer"},
         )
     
-    # Create access token
+   
     access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     access_token = create_access_token(
         data={"sub": user_data["email"], "user_id": user_id},
